@@ -222,6 +222,45 @@ The service returned HTTP response data associated with the OWASP Juice Shop web
 
 **Figure 9: Nmap Port and Service Detection Results**
 
+### 5.6 HTTP Service Verification Using cURL
+
+The HTTP service was verified using the cURL command from the Kali Linux attacker machine.
+
+The following command was executed:
+
+```bash
+curl -I http://192.168.56.1:3000
+```
+
+The command sends an HTTP HEAD request to the OWASP Juice Shop application to retrieve its response headers.
+
+The application returned an `HTTP/1.1 200 OK` status code, indicating that the HTTP service was accessible and responding successfully from the Kali Linux machine.
+
+<img width="344" height="238" alt="img 10" src="https://github.com/user-attachments/assets/47ac3a4c-6925-4b0d-a52e-cf926854d1eb" />
+
+**Figure 10: HTTP Service Verification Using cURL**
+
+### 5.7 HTTP Method Enumeration Using Nmap
+
+Nmap was used to examine the HTTP methods advertised by the OWASP Juice Shop web application running on port 3000.
+
+The following command was executed:
+
+```bash
+nmap -sV -p 3000 --script http-methods 192.168.56.1
+```
+
+The scan retrieved the HTTP response headers and identified the following methods in the `Access-Control-Allow-Methods` header: GET, HEAD, PUT, PATCH, POST and DELETE.
+
+These results provide information about the HTTP methods advertised by the application. Further assessment would be required to determine whether each method is actually permitted and how it is handled by the application.
+
+<img width="742" height="607" alt="img 11" src="https://github.com/user-attachments/assets/a9f031f0-2f1e-4560-a7a4-55d5c42c033e" />
+
+**Figure 11: HTTP Method Enumeration Results Using Nmap (Part 1)**
+
+<img width="742" height="469" alt="img 12" src="https://github.com/user-attachments/assets/59481a54-5deb-414e-afc6-0da045833d13" />
+
+**Figure 12: HTTP Method Enumeration Results Using Nmap (Part 2)**
 
 ---
 
