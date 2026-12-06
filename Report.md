@@ -96,30 +96,59 @@ The installation process involved downloading the required packages, installing 
 
 ![Figure 3](img%203.png)
 
+### 3.3 Target Setup and Execution
+
+OWASP Juice Shop was successfully configured and executed as the vulnerable target application.
+
+The application was launched using:
+
+```bash
+npm start
+```
+
+The server successfully started listening on port 3000.
+
+**Figure 4: Successful OWASP Juice Shop Server Execution**
+
+![Figure 4](img%204.png)
+
+The application was accessed through Microsoft Edge using the local URL http://localhost:3000.
+
+**Figure 5: OWASP Juice Shop Homepage**
+
+![Figure 5](img%205.png)
+
 ---
 
-## 4.0 Own Hosts (Attacker)
+### 4.0 Own Hosts (Attacker)
 
-### 4.1 Attacker Machine
+Kali Linux was selected as the attacker machine for conducting security testing against the OWASP Juice Shop target application.
 
-The attacker machine is the computer used to perform the security assessment against the target application.
+The Kali Linux environment was accessed through a virtual machine.
 
-**Attacker Information:**
+The following commands were used to identify the attacker's system information:
+
+```bash
+hostname
+uname -a
+ip addr
+```
+
+**Attacker Machine Information:**
 
 | Information | Details |
 |---|---|
-| Operating System | Windows |
-| Node.js Version | v26.13.0 |
-| npm Version | 11.2.0 |
-| Git Version | 2.56.0.windows.4 |
-| Browser | Microsoft Edge |
-| Testing Tools | [To be completed] |
+| Machine | Kali Linux |
+| Hostname | kali |
+| Operating System | Kali Linux |
+| Kernel Version | 6.12.38+kali-amd64 |
+| Architecture | x86_64 |
+| Network Interface | eth0 |
+| IP Address | 192.168.56.104 |
 
-### 4.2 Attacker Environment
+**Figure 6: Kali Linux Attacker Machine Information**
 
-[Explain how the attacker machine accesses the locally hosted target application.]
-
-**Figure 3:** [Insert attacker environment screenshot]
+![Figure 6](img%206.png)
 
 ---
 
