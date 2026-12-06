@@ -266,80 +266,101 @@ These results provide information about the HTTP methods advertised by the appli
 
 ## 6.0 Findings and Evidence
 
-### 6.1 Finding 1: [Vulnerability Name]
+### 6.1 Finding 1 – Exposed HTTP Service on Port 3000
 
-**Description:**
-
-[Explain the identified vulnerability.]
-
-**Testing Procedure:**
-
-[Document the actual testing steps.]
+**Finding:** The OWASP Juice Shop application was found running on TCP port 3000 of the Windows host.
 
 **Evidence:**
 
-[Insert screenshot of testing results.]
+The Nmap service scan confirmed that port 3000 was open on the Windows host.
 
-**Impact:**
+<img width="620" height="577" alt="img 9" src="https://github.com/user-attachments/assets/86bb6ac1-7120-4a15-ab68-3ad4b31744c1" />
 
-[Explain the potential security impact.]
+**Figure 9: Nmap Port and Service Detection Results**
 
-**Recommendation:**
+The HTTP connectivity test using cURL returned an `HTTP/1.1 200 OK` response, confirming that the application was accessible from the Kali Linux attacker machine.
 
-[Explain how the vulnerability can be mitigated.]
+<img width="344" height="238" alt="img 10" src="https://github.com/user-attachments/assets/210efe3f-acd7-4cf7-9e86-775eff1c0cd8" />
+
+**Figure 10: HTTP Service Verification Using cURL**
+
+**Analysis:**
+
+The application was reachable through the host-only network. Although the open port is expected for the running Juice Shop application, exposing a web service creates an entry point that should be appropriately protected and monitored.
 
 ---
 
-### 6.2 Finding 2: [Vulnerability Name]
+### 6.2 Finding 2 – HTTP Methods Advertised by the Application
 
-**Description:**
-
-[Explain the identified vulnerability.]
-
-**Testing Procedure:**
-
-[Document the actual testing steps.]
+**Finding:** The OWASP Juice Shop application advertised several HTTP methods in its HTTP response headers.
 
 **Evidence:**
 
-[Insert screenshot of testing results.]
+The Nmap HTTP method enumeration identified the following methods in the `Access-Control-Allow-Methods` header: GET, HEAD, PUT, PATCH, POST and DELETE.
 
-**Impact:**
+<img width="742" height="607" alt="img 11" src="https://github.com/user-attachments/assets/a9f031f0-2f1e-4560-a7a4-55d5c42c033e" />
 
-[Explain the potential security impact.]
+**Figure 11: HTTP Method Enumeration Results Using Nmap (Part 1)**
 
-**Recommendation:**
+The scan also retrieved additional HTTP response information and application details from the target.
 
-[Explain how the vulnerability can be mitigated.]
+<img width="742" height="469" alt="img 12" src="https://github.com/user-attachments/assets/4626fe10-0d4c-458e-afe2-5c8f48fb92c7" />
+
+**Figure 12: HTTP Method Enumeration Results Using Nmap (Part 2)**
+
+**Analysis:**
+
+The presence of methods such as PUT, PATCH and DELETE indicates that these methods are advertised by the application's response headers. However, this does not confirm that the application actually permits these operations or that a vulnerability exists.
 
 ---
 
 ## 7.0 Limitations
 
-The assessment is limited to the selected OWASP Juice Shop application within the local testing environment.
+The vulnerability assessment was conducted within a controlled virtual environment using Kali Linux as the attacker machine and OWASP Juice Shop running on the Windows host.
 
-Any technical difficulties, testing restrictions, or limitations encountered during the assessment will be documented in this section.
+Several limitations were identified during the assessment:
 
-[Add actual limitations encountered.]
+1. **Limited Testing Environment:** The assessment was performed using a host-only network in VirtualBox. Therefore, the results represent communication within the isolated virtual environment.
+
+2. **Limited Port Assessment:** The Nmap service detection focused on port 3000, where the OWASP Juice Shop application was running. Other ports and services were not included in this specific assessment.
+
+3. **Limited HTTP Method Testing:** The HTTP method enumeration identified methods advertised in the application's response headers. However, further testing was not performed to verify whether every advertised method could successfully execute its intended operation.
+
+4. **Limited Vulnerability Testing:** The assessment focused on network discovery, port and service detection, HTTP connectivity verification and HTTP method enumeration. It did not cover every possible web application vulnerability.
+
+5. **Time Constraints:** The assessment was conducted within the available laboratory time, which limited the scope and depth of testing.
 
 ---
 
 ## 8.0 Interpretation and Analysis
 
-[Analyze the results obtained during the vulnerability assessment.]
+The vulnerability assessment provided an overview of the network accessibility and HTTP configuration of the OWASP Juice Shop application.
 
-Discuss the identified vulnerabilities, their potential impact, the effectiveness of the testing process, and possible security improvements.
+Based on the assessment results, several observations were identified:
+
+1. **Network Accessibility:** The Nmap network discovery scan successfully identified active hosts within the `192.168.56.0/24` network. This confirmed that the Kali Linux attacker machine and Windows host were connected through the host-only network.
+
+2. **Open Port Identification:** The Nmap service scan identified TCP port 3000 as open on the Windows host. This indicated that the OWASP Juice Shop application was accessible through the network.
+
+3. **HTTP Service Availability:** The cURL verification returned an `HTTP/1.1 200 OK` response. This confirmed successful HTTP communication between Kali Linux and the target application.
+
+4. **HTTP Method Enumeration:** The Nmap HTTP method enumeration identified GET, HEAD, PUT, PATCH, POST and DELETE in the `Access-Control-Allow-Methods` response header. These methods provide information about the HTTP methods advertised by the application but do not independently confirm security vulnerabilities.
+
+Overall, the assessment demonstrated how network discovery, port scanning, HTTP verification and HTTP method enumeration can be used to gather information about a web application.
+
+The results also highlight the importance of reviewing network exposure and HTTP configuration as part of a web application security assessment. However, additional testing would be necessary to determine whether any exploitable vulnerabilities are present.
 
 ---
 
 ## 9.0 Conclusion
 
-[Summarize the assessment, confirmed findings, and knowledge gained from conducting the laboratory activity.]
+In conclusion, this laboratory activity provided practical experience in conducting a web application security assessment using OWASP Juice Shop as the target application.
 
----
+The assessment was performed using Kali Linux as the attacker machine and a Windows host running OWASP Juice Shop. Several reconnaissance techniques were successfully carried out, including network discovery, port and service detection, HTTP service verification using cURL and HTTP method enumeration using Nmap.
 
-## 10.0 References
+The findings confirmed that the OWASP Juice Shop application was accessible through TCP port 3000 and that its HTTP response headers advertised several HTTP methods, including GET, HEAD, PUT, PATCH, POST and DELETE.
 
-1. OWASP Foundation - Juice Shop Project: https://owasp.org/www-project-juice-shop/
-2. OWASP Juice Shop GitHub Repository: https://github.com/juice-shop/juice-shop
+This laboratory activity improved my understanding of how reconnaissance tools can be used to identify network hosts, discover open ports and gather information about web application services. It also highlighted the importance of reviewing network exposure and HTTP configurations to maintain application security.
+
+Overall, the activity provided valuable hands-on experience with basic web application security assessment techniques and demonstrated the importance of performing security testing in a controlled and authorized environment.
 
