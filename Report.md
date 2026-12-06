@@ -187,9 +187,41 @@ The command was used to identify the configured network range, network interface
 
 The results confirmed that Kali Linux was connected to the `192.168.56.0/24` network through the `eth0` interface.
 
+<img width="520" height="54" alt="img 7" src="https://github.com/user-attachments/assets/86b0aeee-65c5-4344-8e28-6dad7d129b69" />
+
 **Figure 7: Kali Linux Network Route Configuration**
 
-![Figure 7](screenshots/img%207.png)
+### 5.4 Network Discovery
+
+Network discovery was performed using Nmap to identify active devices within the Host-Only network.
+
+The following command was executed in Kali Linux:
+
+```bash
+nmap -sn 192.168.56.0/24
+```
+<img width="581" height="172" alt="img 8" src="https://github.com/user-attachments/assets/80ca792d-9e57-4dcc-b51f-eef2c10a7474" />
+
+**Figure 8: Nmap Network Discovery Results**
+
+### 5.5 Port and Service Detection
+
+Port and service detection was performed using Nmap to identify the services running on the target machine.
+
+The following command was executed in Kali Linux:
+
+```bash
+nmap -sV -p 3000 192.168.56.1
+```
+
+The scan identified port 3000/tcp as open on the target machine.
+
+The service returned HTTP response data associated with the OWASP Juice Shop web application.
+
+<img width="620" height="577" alt="img 9" src="https://github.com/user-attachments/assets/5cd46be3-69ec-48bc-8f2a-d8a037e026b0" />
+
+**Figure 9: Nmap Port and Service Detection Results**
+
 
 ---
 
