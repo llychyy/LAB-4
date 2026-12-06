@@ -84,17 +84,17 @@ The required dependencies for OWASP Juice Shop were installed using Node Package
 
 The installation process involved downloading the required packages, installing frontend dependencies, and generating the frontend production build.
 
+<img width="1106" height="566" alt="img 1" src="https://github.com/user-attachments/assets/3bfb169e-9d9b-4f92-a49a-000a6908f2ef" />
+
 **Figure 1: Initial Dependency Installation**
 
-![Figure 1](img%201.png)
+<img width="1134" height="540" alt="img 2" src="https://github.com/user-attachments/assets/ad4f9c1e-82c6-408e-8b4e-3a92e4b1719f" />
 
 **Figure 2: Frontend Dependencies Installation**
 
-![Figure 2](img%202.png)
+<img width="1522" height="675" alt="img 3" src="https://github.com/user-attachments/assets/53897b66-7243-4d69-a356-fdbabf9fbbac" />
 
 **Figure 3: Frontend Production Build Completion**
-
-![Figure 3](img%203.png)
 
 ### 3.3 Target Setup and Execution
 
@@ -108,15 +108,15 @@ npm start
 
 The server successfully started listening on port 3000.
 
-**Figure 4: Successful OWASP Juice Shop Server Execution**
+<img width="757" height="736" alt="img 4" src="https://github.com/user-attachments/assets/f85e1c2a-c9b4-416e-92f5-399918d1c535" />
 
-![Figure 4](img%204.png)
+**Figure 4: Successful OWASP Juice Shop Server Execution**
 
 The application was accessed through Microsoft Edge using the local URL http://localhost:3000.
 
-**Figure 5: OWASP Juice Shop Homepage**
+<img width="1516" height="726" alt="img 5" src="https://github.com/user-attachments/assets/dbd8d479-80af-4621-88a8-1e3cb807282d" />
 
-![Figure 5](img%205.png)
+**Figure 5: OWASP Juice Shop Homepage**
 
 ---
 
@@ -146,33 +146,50 @@ ip addr
 | Network Interface | eth0 |
 | IP Address | 192.168.56.104 |
 
-**Figure 6: Kali Linux Attacker Machine Information**
+<img width="644" height="472" alt="img 6" src="https://github.com/user-attachments/assets/3a7a502c-e9bf-4d78-bc9f-65031cdb07df" />
 
-![Figure 6](img%206.png)
+**Figure 6: Kali Linux Attacker Machine Information**
 
 ---
 
 ## 5.0 Methodology and Tools
 
-The assessment will involve controlled testing of the selected web application.
-
 ### 5.1 Testing Methodology
 
-1. Prepare the target environment.
-2. Verify that the target application is accessible.
-3. Identify the selected testing areas.
-4. Perform authorized security tests.
-5. Record observations and collect evidence.
-6. Analyze the results.
+The vulnerability assessment will be conducted using a systematic approach to identify potential security weaknesses in the OWASP Juice Shop application.
+
+The following methodology will be followed:
+
+1. Prepare and verify the target environment.
+2. Identify the attacker and target machine network configurations.
+3. Perform host discovery to verify network connectivity.
+4. Conduct port scanning and service identification.
+5. Perform web application security testing.
+6. Analyze the collected results and identify potential vulnerabilities.
+7. Document the findings, evidence, impacts, and recommendations.
 
 ### 5.2 Tools Used
 
 | Tool | Purpose |
 |---|---|
-| Microsoft Edge | Access the target application |
-| Git | Download the application source |
-| Node.js and npm | Run the application |
-| [Additional tools] | [Purpose] |
+| Microsoft Edge | Access the OWASP Juice Shop application |
+| Git | Download the OWASP Juice Shop repository |
+| Node.js and npm | Install dependencies and run the target application |
+| Kali Linux | Perform security testing as the attacker machine |
+| cURL | Verify HTTP connectivity and inspect server responses |
+| Nmap | Perform host discovery and port scanning |
+
+### 5.3 Network Configuration Verification
+
+The network configuration of the Kali Linux attacker machine was verified using the `ip route` command.
+
+The command was used to identify the configured network range, network interface, and source IP address.
+
+The results confirmed that Kali Linux was connected to the `192.168.56.0/24` network through the `eth0` interface.
+
+**Figure 7: Kali Linux Network Route Configuration**
+
+![Figure 7](screenshots/img%207.png)
 
 ---
 
